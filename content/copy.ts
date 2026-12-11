@@ -28,11 +28,11 @@ const PROJECT = {
 const en = {
   meta: {
     title: "Manuel Cerón — Full Stack Developer",
-    description: "Full Stack Developer building Java & Spring Boot APIs and React front ends. Remote from Cuenca, Ecuador (UTC−5).",
+    description: "Full Stack Developer building Java & Spring Boot APIs and React front ends. Remote from Ecuador (UTC−5), working with teams in any time zone.",
   },
   nav: { label: "Sections", projects: "Projects", experience: "Experience", contact: "Contact", lang: "Language" },
   role: "Full Stack Developer",
-  lede: "I build web products end to end: Java and Spring Boot APIs underneath, React and TypeScript on top. Two-plus years of professional work, remote from Cuenca, Ecuador. Open to remote roles.",
+  lede: "I build web products end to end: Java and Spring Boot APIs underneath, React and TypeScript on top. Two-plus years of professional work, remote from Ecuador. Open to remote roles in any time zone.",
   linkedin: "Connect on LinkedIn",
   email: "Email",
   cvEn: "CV in English (PDF)",
@@ -126,18 +126,18 @@ const en = {
   },
   school: { when: "Feb 2024 — Sep 2025", title: "Software Development Technologist", org: "Funprotec Institute" },
   closeTitle: ["Hiring for a ", "remote", " full stack role?"] as Heading,
-  closeText: "I work in UTC−5, so my day overlaps with the US and with Europe's afternoon. LinkedIn is the fastest way to reach me, or write directly:",
+  closeText: "I'm based in UTC−5 and adjust my hours to the team, whether it's in the US, Latin America or Europe. LinkedIn is the fastest way to reach me, or write directly:",
   source: "Source on GitHub",
 };
 
 const es: typeof en = {
   meta: {
     title: "Manuel Cerón — Desarrollador Full Stack",
-    description: "Desarrollador Full Stack: APIs con Java y Spring Boot, interfaces con React. Remoto desde Cuenca, Ecuador (UTC−5).",
+    description: "Desarrollador Full Stack: APIs con Java y Spring Boot, interfaces con React. Remoto desde Ecuador (UTC−5), trabajo con equipos en cualquier zona horaria.",
   },
   nav: { label: "Secciones", projects: "Proyectos", experience: "Experiencia", contact: "Contacto", lang: "Idioma" },
   role: "Desarrollador Full Stack",
-  lede: "Construyo productos web de punta a punta: APIs con Java y Spring Boot por debajo, React y TypeScript por encima. Más de dos años de experiencia profesional, en remoto desde Cuenca, Ecuador. Disponible para roles remotos.",
+  lede: "Construyo productos web de punta a punta: APIs con Java y Spring Boot por debajo, React y TypeScript por encima. Más de dos años de experiencia profesional, en remoto desde Ecuador. Disponible para roles remotos en cualquier zona horaria.",
   linkedin: "Conectemos en LinkedIn",
   email: "Correo",
   cvEn: "CV en inglés (PDF)",
@@ -223,7 +223,7 @@ const es: typeof en = {
   },
   school: { when: "Feb 2024 — Sep 2025", title: "Tecnólogo en Desarrollo de Software", org: "Instituto Funprotec" },
   closeTitle: ["¿Buscas un desarrollador full stack ", "remoto", "?"],
-  closeText: "Trabajo en UTC−5, así que mi horario coincide con Estados Unidos, Latinoamérica y la tarde de Europa. LinkedIn es la forma más rápida de contactarme, o escríbeme directamente:",
+  closeText: "Estoy en UTC−5 y adapto mi horario al equipo, ya sea en Estados Unidos, Latinoamérica o Europa. LinkedIn es la forma más rápida de contactarme, o escríbeme directamente:",
   source: "Código en GitHub",
 };
 

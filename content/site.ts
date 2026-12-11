@@ -6,4 +6,4 @@ export const SOURCE = "https://github.com/M4NUEL-CERON/portfolio";
 export const CV = { en: "/files/CV_Manuel_EN.pdf", es: "/files/CV_Manuel_ES.pdf" } as const;
 
 /** The stops on the hero's tech line, in riding order. */
-export const STACK = ["Java", "Spring Boot", "Redis", "PostgreSQL", "React", "TypeScript", "Next.js", "AWS"];
+export const STACK = ["Java", "Spring Boot", "Node.js", "AdonisJS", "Redis", "PostgreSQL", "MySQL", "React", "TypeScript", "Next.js", "AWS", "Docker"];

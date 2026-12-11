@@ -108,11 +108,11 @@ Density is low and vertical. Big condensed caps carry the structure, quiet track
 A cold night palette with a single sodium-lamp accent; blue and silver exist as light sources in the city, not as UI accents.
 
 ### Primary
-- **Sodium Lamp** (sodium): the only interactive and emphasis color. The primary button, transit rails and stations, the train pulse, the emphasized word in each section heading, timetable dates, the clock's hour, hover states, focus rings and text selection.
+- **Sodium Lamp** (sodium): the only interactive and emphasis color. The primary button, transit rails and stations, the train pulse, the emphasized word in each section heading, timetable dates, hover states, focus rings and text selection.
 
 ### Secondary
 - **Window Blue** (window-blue): cool lit windows in the skyline and their reflections, and the first line of the name. Never a link, button or state color.
-- **Dawn Silver** (dawn-silver): the one silver facade, section headings, the role line and the clock label. The cool counterweight to sodium.
+- **Dawn Silver** (dawn-silver): the one silver facade, section headings, the role line. The cool counterweight to sodium.
 
 ### Neutral
 - **Blue-Hour Cobalt** (cobalt): top of the hero sky gradient only (cobalt → #0d1a33 at 40% → night at 78%).
@@ -150,7 +150,7 @@ A cold night palette with a single sodium-lamp accent; blue and silver exist as 
 
 **The Weight Ladder Rule.** Hero and section headings are thin (300); anything that names a thing (line, role, station) is semibold (600). Size never substitutes for that split.
 
-**The Tabular Time Rule.** Clocks and dates use tabular numerals.
+**The Tabular Time Rule.** Dates use tabular numerals.
 
 ## Layout
 
@@ -158,7 +158,7 @@ One full-bleed column with a fluid side gutter (clamp(1.25rem, 5vw, 5rem)) and f
 
 Transit lines are a CSS grid with one equal column per station on a 3px rail. Line heads are a two-column grid (title and summary, then links aligned to the end). Timetable rows are a 13rem date column beside the content, with role bullets flowing in two balanced columns.
 
-At 800px and below: nav and wordmark leave the bar (the clock stays), every grid collapses to one column, transit lines turn vertical with the rail on the left, the train is removed, the stack line becomes a two-column station list without a rail, and the skyline shortens to 16rem.
+At 800px and below: nav and wordmark leave the bar (the language switch stays), every grid collapses to one column, transit lines turn vertical with the rail on the left, the train is removed, the stack line becomes a two-column station list without a rail, and the skyline shortens to 16rem.
 
 ## Elevation & Depth
 
@@ -186,7 +186,7 @@ Signage, not a pill.
 - **Text link (secondary):** label type, tracked caps in headlamp white, 1px underline in fog at 0.25em offset; hover turns text and underline sodium. Used for Email, CV, GitHub and repo links. The CV link opens the PDF in the page language (EN at /, ES at /es). One primary button per action group.
 
 ### Navigation
-Top bar absolutely positioned over the hero sky: wordmark left, three section links center, live clock right ("CUENCA hh:mm UTC−5", hour in sodium semibold, rest in dawn silver). All label type in fog; nav hover turns sodium. Mobile keeps only the clock.
+Top bar absolutely positioned over the hero sky: wordmark left, three section links center, EN/ES switch right. No local clock: the page says remote in any time zone, so it does not pin a city hour. All label type in fog; nav hover turns sodium. Mobile keeps only the language switch.
 
 ### Transit Line (signature)
 A numbered project line: circular sodium bullet with the line number, title, summary, end-aligned text links, then a row of stations on a 3px rail, then a tracked-caps tag strip. Each station is a ring with a semibold caps name and a fog note. On hover or focus-within, a glowing sodium train rides the rail over 1.4s and stations fill sodium in sequence (staggered by index). Under touch, stations are lit by default; under reduced motion, nothing animates. The same component, without notes, is the stack line along the hero's base.
@@ -207,7 +207,7 @@ Date in sodium station type on the left, role title in display caps with the emp
 Deterministic SVG skyline from a fixed seed: dark rectangle towers alternating tower-shadow tones, sparse 5×7 windows (mostly sodium at 0.8, some window blue at 0.35), and one tall eastern tower in a dawn-silver gradient with 1px louvers. Beneath it, the wet-street reflection repeats each window and the facade as vertically blurred streaks fading to transparent. It appears in the hero and again in the close, always aria-hidden.
 
 ### Night Motion (signature)
-One authored arrival, then quiet weather. On load the hero's windows switch on one by one (0.6s each on the house ease, staggered over ~1.6s from a separate seed so the city itself never changes), then the surname powers up like a sodium sign (a 1.3s flicker to a steady glow). Section headings light their sodium word the same way the first time they scroll into view. Supporting loops: seeded rain in two depths (near 0.85s, far 1.7s, translate-only, masked out above the street), the wet reflection breathing on a 6s scaleY, about 3% of windows going dark and flickering back on like apartments, a night train crossing the stack bridge every 9s, and the clock's colon ticking. Every loop pauses when its city leaves the viewport (`.idle`); under reduced motion everything is static and the rain is removed.
+One authored arrival, then quiet weather. On load the hero's windows switch on one by one (0.6s each on the house ease, staggered over ~1.6s from a separate seed so the city itself never changes), then the surname powers up like a sodium sign (a 1.3s flicker to a steady glow). Section headings light their sodium word the same way the first time they scroll into view. Supporting loops: seeded rain in two depths (near 0.85s, far 1.7s, translate-only, masked out above the street), the wet reflection breathing on a 6s scaleY, about 3% of windows going dark and flickering back on like apartments, a night train crossing the stack bridge every 9s. Every loop pauses when its city leaves the viewport (`.idle`); under reduced motion everything is static and the rain is removed.
 
 ## Do's and Don'ts
 

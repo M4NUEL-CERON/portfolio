@@ -22,7 +22,7 @@ portfolio/
 ├── components/
 │   ├── HomePage.tsx        composes the sections for one language
 │   ├── sections/           Hero, ProjectLines, MoreProjects, Timetable, Contact
-│   ├── ui/                 small reusable pieces: Stops (a transit line), Lit heading, ContactLinks, Clock, Arrow
+│   ├── ui/                 small reusable pieces: Stops (a transit line), Lit heading, ContactLinks, Arrow
 │   └── scenery/            the seeded SVG skyline, rain and street reflection; RideOnScroll triggers motion in view
 ├── content/
 │   ├── copy.ts             every string on the page, English and Spanish (Spanish is typed from English)
@@ -36,7 +36,7 @@ portfolio/
 
 - **Content apart from layout.** Copy lives in `content/`, so a new project or a translation is a data change, not a component change.
 - **Routes stay thin.** Pages under `app/` only pick a language and metadata; everything they render comes from `components/`.
-- **Server components by default.** Only the clock and the scroll observer run in the browser; the rest ships as prerendered HTML.
+- **Server components by default.** Only the scroll observer runs in the browser; the rest ships as prerendered HTML.
 - **Deterministic art.** The skyline is generated from a fixed seed, so server and client draw the same city and nothing shifts on load.
 - **Motion with manners.** Animations pause offscreen and respect `prefers-reduced-motion`.
 

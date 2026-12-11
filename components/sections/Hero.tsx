@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Copy, Lang } from "@/content/copy";
 import { STACK } from "@/content/site";
 import { Rain, Reflection, Skyline } from "../scenery/Skyline";
-import { Clock } from "../ui/Clock";
 import { ContactLinks } from "../ui/ContactLinks";
 import { Stops } from "../ui/Stops";
 
@@ -17,7 +16,6 @@ export function Hero({ t, lang }: { t: Copy; lang: Lang }) {
           <a href="#contact">{t.nav.contact}</a>
         </nav>
         <div className="bar-end">
-          <Clock />
           <nav className="lang" aria-label={t.nav.lang}>
             <Link href="/" hrefLang="en" aria-current={lang === "en" ? "page" : undefined}>EN</Link>
             <Link href="/es" hrefLang="es" aria-current={lang === "es" ? "page" : undefined}>ES</Link>
