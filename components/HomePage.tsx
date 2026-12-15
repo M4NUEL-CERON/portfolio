@@ -1,4 +1,5 @@
 import { content, type Lang } from "@/content/copy";
+import { Choreography } from "./scenery/Choreography";
 import { RideOnScroll } from "./scenery/RideOnScroll";
 import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
@@ -12,6 +13,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <main lang={lang}>
       <RideOnScroll />
+      <Choreography />
       <Hero t={t} lang={lang} />
       <ProjectLines t={t} />
       <Skills t={t} />

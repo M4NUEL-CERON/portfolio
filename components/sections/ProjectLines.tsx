@@ -27,7 +27,13 @@ export function ProjectLines({ t }: { t: Copy }) {
               ))}
             </div>
           </div>
-          <Image className="shot" src={line.shot} alt={`${t.shotAlt} ${line.name}`} sizes="(max-width: 800px) 100vw, 70rem" placeholder="blur" />
+          {line.video ? (
+            // a short muted loop of the app in use; Choreography plays it only while it is on screen
+            <video className="shot" src={`${line.video}.mp4`} poster={`${line.video}.jpg`} muted loop playsInline preload="none"
+              aria-label={`${t.videoAlt} ${line.name}`} />
+          ) : (
+            <Image className="shot" src={line.shot} alt={`${t.shotAlt} ${line.name}`} sizes="(max-width: 800px) 100vw, 70rem" placeholder="blur" />
+          )}
           <Stops items={line.stops} />
           <p className="tags">{line.tags}</p>
         </article>

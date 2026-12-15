@@ -8,7 +8,8 @@ import domiciliosShot from "../public/img/projects/domicilios.jpg";
 export type Lang = "en" | "es";
 
 type Stop = { name: string; note: string };
-type Line = { name: string; summary: string; shot: StaticImageData; stops: Stop[]; links: [string, string][]; tags: string };
+// video: path in public/ without extension (an .mp4 loop and its .jpg first frame); it replaces the screenshot when set
+type Line = { name: string; summary: string; shot: StaticImageData; video?: string; stops: Stop[]; links: [string, string][]; tags: string };
 // smaller side projects: name, one line, [label, url] links, language
 type Branch = { name: string; note: string; links: [string, string][]; tags: string };
 // [before, highlighted, after]: the highlighted part is lit in sodium
@@ -47,6 +48,7 @@ const en = {
     {
       name: "Domicilios",
       shot: domiciliosShot,
+      video: "/video/domicilios",
       summary: "A food-delivery backend: customers order from a restaurant's menu, the restaurant moves each order through its states, and every change reaches a notifications service as an event, without losing any if the broker is down. Runs locally with one docker compose command.",
       stops: [
         { name: "Browser", note: "Angular 22 restaurant panel with signals, a JWT interceptor and a route guard; moves orders from confirmed to delivered" },
@@ -75,6 +77,7 @@ const en = {
     {
       name: "API Performance Monitor",
       shot: monitorShot,
+      video: "/video/monitor",
       summary: "A Spring Boot API that measures itself, with a live dashboard. Press Generate traffic and 400 real requests leave your browser; requests/sec and p50, p99 and p99.5 latency per endpoint move in front of you.",
       stops: [
         { name: "Browser", note: "React + TypeScript dashboard fires 400 GETs, 8 at a time, with a few deliberate 404s" },
@@ -89,6 +92,7 @@ const en = {
     {
       name: "Parce API",
       shot: parceShot,
+      video: "/video/parce",
       summary: "A free public API of Colombian sayings and traditional dishes, with recipes and credited photos, plus a playful page that runs on its own API. A new resource is just a JSON file dropped into data/.",
       stops: [
         { name: "Browser", note: "Static page with the saying of the day and recipe dialogs, all fetched from the same public API" },
@@ -116,6 +120,7 @@ const en = {
     },
   ] as Line[],
   shotAlt: "Screenshot of",
+  videoAlt: "Short video of",
   moreTitle: "More projects",
   moreAll: "See everything on GitHub",
   more: [
@@ -243,6 +248,7 @@ const es: typeof en = {
     },
   ],
   shotAlt: "Captura de",
+  videoAlt: "Video corto de",
   moreTitle: "Más proyectos",
   moreAll: "Ver todo en GitHub",
   more: [

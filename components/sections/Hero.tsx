@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Copy, Lang } from "@/content/copy";
 import { STACK } from "@/content/site";
-import { Rain, Reflection, Skyline } from "../scenery/Skyline";
+import { RainCanvas } from "../scenery/RainCanvas";
+import { Clouds, Reflection, Skyline } from "../scenery/Skyline";
 import { ContactLinks } from "../ui/ContactLinks";
 import { Stops } from "../ui/Stops";
 
@@ -35,7 +36,8 @@ export function Hero({ t, lang }: { t: Copy; lang: Lang }) {
         <ContactLinks t={t} lang={lang} />
       </div>
 
-      <Rain />
+      <Clouds />
+      <RainCanvas />
       <div className="city">
         <Skyline dusk />
         <div className="line stack" aria-label={t.stackLabel}>

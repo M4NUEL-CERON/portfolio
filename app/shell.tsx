@@ -22,9 +22,15 @@ export function pageMetadata(lang: Lang): Metadata {
   };
 }
 
+// Hides the hero copy before the first paint so the GSAP intro does not flash the finished page first.
+const INTRO = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","")`;
+
 export function Shell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable}`}>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO }} />
+      </head>
       <body>{children}</body>
     </html>
   );
