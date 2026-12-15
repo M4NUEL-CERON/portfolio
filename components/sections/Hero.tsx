@@ -12,6 +12,7 @@ export function Hero({ t, lang }: { t: Copy; lang: Lang }) {
         <span>Manuel Cerón</span>
         <nav aria-label={t.nav.label}>
           <a href="#lines">{t.nav.projects}</a>
+          <a href="#stack">{t.nav.stack}</a>
           <a href="#timetable">{t.nav.experience}</a>
           <a href="#contact">{t.nav.contact}</a>
         </nav>
@@ -29,6 +30,7 @@ export function Hero({ t, lang }: { t: Copy; lang: Lang }) {
           <span className="last">Cerón</span>
         </h1>
         <p className="role">{t.role}</p>
+        <p className="base">{t.base}</p>
         <p className="lede">{t.lede}</p>
         <ContactLinks t={t} lang={lang} />
       </div>

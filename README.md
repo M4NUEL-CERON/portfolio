@@ -23,13 +23,13 @@ portfolio/
 │   └── globals.css         the Night Transit design system (tokens, motion, layout)
 ├── components/
 │   ├── HomePage.tsx        composes the sections for one language
-│   ├── sections/           Hero, ProjectLines, MoreProjects, Timetable, Contact
+│   ├── sections/           Hero, ProjectLines, MoreProjects, Skills, Timetable, Contact
 │   ├── ui/                 small reusable pieces: Stops (a transit line), Lit heading, ContactLinks, Arrow
 │   └── scenery/            the seeded SVG skyline, rain and street reflection; RideOnScroll triggers motion in view
 ├── content/
 │   ├── copy.ts             every string on the page, English and Spanish (Spanish is typed from English)
-│   └── site.ts             links, email, CV files and the stack, shared by both languages
-├── public/                 portrait, project screenshots, CV PDFs
+│   └── site.ts             links, email, CV files, the hero stack and every skill with its icon, shared by both languages
+├── public/                 portrait, project screenshots, CV PDFs, technology icons (icons/LICENSES.md)
 ├── DESIGN.md               the design system: palette, type, motion, components
 └── PRODUCT.md              who the site is for, what it must and must not say
 ```

@@ -7,20 +7,22 @@ export function Timetable({ t }: { t: Copy }) {
       <h2>
         <Lit parts={t.timetableTitle} />
       </h2>
-      <div className="row">
-        <time className="tnum">{t.job.when}</time>
-        <div>
-          <h3>
-            {t.job.title} <span>· Quantum Developers</span>
-          </h3>
-          <p className="where">{t.job.area}</p>
-          <ul>
-            {t.job.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+      {t.jobs.map((job) => (
+        <div key={job.org} className="row">
+          <time className="tnum">{job.when}</time>
+          <div>
+            <h3>
+              {job.title} <span>· {job.org}</span>
+            </h3>
+            <p className="where">{job.area}</p>
+            <ul>
+              {job.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      ))}
       <div className="row">
         <time className="tnum">{t.school.when}</time>
         <div>
