@@ -4,6 +4,7 @@ import cuteShot from "../public/img/projects/cuteurl.jpg";
 import monitorShot from "../public/img/projects/monitor.jpg";
 import parceShot from "../public/img/projects/parce.jpg";
 import cuentasShot from "../public/img/projects/cuentas.jpg";
+import domiciliosShot from "../public/img/projects/domicilios.jpg";
 export type Lang = "en" | "es";
 
 type Stop = { name: string; note: string };
@@ -23,6 +24,7 @@ const PROJECT = {
   parceRepo: "https://github.com/M4NUEL-CERON/parce-api",
   cuentas: "https://cuentas-claras-manuel.vercel.app",
   cuentasRepo: "https://github.com/M4NUEL-CERON/cuentas-claras",
+  domicilios: "https://github.com/M4NUEL-CERON/domicilios",
 };
 
 const en = {
@@ -41,6 +43,20 @@ const en = {
   linesTitle: ["Lines in ", "service", ""] as Heading,
   lineLabel: "Line",
   lines: [
+    {
+      name: "Domicilios",
+      shot: domiciliosShot,
+      summary: "A food-delivery backend: customers order from a restaurant's menu, the restaurant moves each order through its states, and every change reaches a notifications service as an event, without losing any if the broker is down. Runs locally with one docker compose command.",
+      stops: [
+        { name: "Browser", note: "Angular 22 restaurant panel with signals, a JWT interceptor and a route guard; moves orders from confirmed to delivered" },
+        { name: "POST /pedidos", note: "Spring Boot with a hexagonal core; the price comes from the menu, never from the client, and an unavailable dish gets a 422" },
+        { name: "Redis", note: "Menus cached for 10 minutes and evicted after the edit commits; if Redis is down, menus come straight from PostgreSQL" },
+        { name: "Outbox", note: "The order and its event are saved in one transaction; a relay publishes with FOR UPDATE SKIP LOCKED" },
+        { name: "Kafka → NestJS", note: "Keyed by order, so each order's events stay in sequence; an idempotent consumer writes to MongoDB. Pub/Sub swaps in by Spring profile" },
+      ],
+      links: [["Repository", PROJECT.domicilios]],
+      tags: "Java 25 · Spring Boot 4 · PostgreSQL · Kafka · Redis · NestJS · MongoDB · Angular 22 · Testcontainers · Docker · GitHub Actions",
+    },
     {
       name: "CuteURL",
       shot: cuteShot,
@@ -98,7 +114,7 @@ const en = {
       tags: "Java 25 · Spring Boot 4 · PostgreSQL · Flyway · JPA · React 18 · TypeScript · Vite · Docker",
     },
   ] as Line[],
-  shotAlt: "Screenshot of the live",
+  shotAlt: "Screenshot of",
   moreTitle: "More projects",
   moreAll: "See everything on GitHub",
   more: [
@@ -148,6 +164,18 @@ const es: typeof en = {
   lines: [
     {
       ...en.lines[0],
+      summary: "Un backend de domicilios: los clientes piden del menú de un restaurante, el restaurante mueve cada pedido por sus estados y cada cambio llega como evento a un servicio de notificaciones, sin perder ninguno si el broker se cae. Corre en local con un solo docker compose.",
+      stops: [
+        { name: "Navegador", note: "Panel del restaurante en Angular 22 con signals, interceptor JWT y guard de rutas; lleva los pedidos de confirmado a entregado" },
+        { name: "POST /pedidos", note: "Spring Boot con núcleo hexagonal; el precio sale del menú, nunca del cliente, y un plato no disponible recibe un 422" },
+        { name: "Redis", note: "Menús en caché por 10 minutos y borrados después del commit de una edición; si Redis se cae, salen directo de PostgreSQL" },
+        { name: "Outbox", note: "El pedido y su evento se guardan en la misma transacción; un relay los publica con FOR UPDATE SKIP LOCKED" },
+        { name: "Kafka → NestJS", note: "Con el pedido como clave, los eventos de cada pedido llegan en orden; un consumidor idempotente escribe en MongoDB. Pub/Sub entra por perfil de Spring" },
+      ],
+      links: [["Repositorio", PROJECT.domicilios]],
+    },
+    {
+      ...en.lines[1],
       summary: "Un acortador de URLs sin registro. Pegas un link largo y obtienes uno de seis caracteres que redirige durante 30 días. Backend y frontend se despliegan por separado.",
       stops: [
         { name: "Navegador", note: "UI en React + TypeScript en GitHub Pages; avisa cuando la API del plan gratuito está despertando" },
@@ -159,7 +187,7 @@ const es: typeof en = {
       links: [["Demo en vivo", PROJECT.cuteDemo], ["Repo backend", PROJECT.cuteBack], ["Repo frontend", PROJECT.cuteFront]],
     },
     {
-      ...en.lines[1],
+      ...en.lines[2],
       summary: "Una API en Spring Boot que se mide a sí misma, con un dashboard en vivo. Presionas Generate traffic, salen 400 peticiones reales desde tu navegador y ves moverse las peticiones por segundo y la latencia p50, p99 y p99.5 de cada endpoint.",
       stops: [
         { name: "Navegador", note: "El dashboard en React + TypeScript lanza 400 GET, 8 a la vez, con algunos 404 a propósito" },
@@ -171,7 +199,7 @@ const es: typeof en = {
       links: [["Demo en vivo", PROJECT.monitorDemo], ["Repositorio", PROJECT.monitor]],
     },
     {
-      ...en.lines[2],
+      ...en.lines[3],
       summary: "Una API pública y gratis de dichos y platos típicos colombianos, con recetas y fotos con crédito, y una página divertida que funciona con su propia API. Un recurso nuevo es solo un archivo JSON en data/.",
       stops: [
         { name: "Navegador", note: "Página estática con el dicho del día y las recetas, todo traído de la misma API pública" },
@@ -183,7 +211,7 @@ const es: typeof en = {
       links: [["Sitio en vivo", PROJECT.parce], ["Repositorio", PROJECT.parceRepo]],
     },
     {
-      ...en.lines[3],
+      ...en.lines[4],
       summary: "Divide gastos compartidos sin registro. Creas un grupo, compartes el link, anotas quién pagó qué y te dice quién le paga a quién, con máximo n − 1 transferencias. Bilingüe, con modo oscuro y un chigüiro de mascota.",
       stops: [
         { name: "Navegador", note: "App en React + TypeScript en Vercel; el link es la llave y los grupos recientes quedan en el navegador" },
@@ -195,7 +223,7 @@ const es: typeof en = {
       links: [["Demo en vivo", PROJECT.cuentas], ["Repositorio", PROJECT.cuentasRepo]],
     },
   ],
-  shotAlt: "Captura de la versión en vivo de",
+  shotAlt: "Captura de",
   moreTitle: "Más proyectos",
   moreAll: "Ver todo en GitHub",
   more: [
