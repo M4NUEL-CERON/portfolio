@@ -15,9 +15,11 @@ My work drawn as a night transit network: each project is a numbered line, and t
 ```
 portfolio/
 ├── app/                    routes only (Next.js App Router)
-│   ├── layout.tsx          fonts, metadata, <html>
-│   ├── page.tsx            English home  →  <HomePage lang="en" />
-│   ├── es/page.tsx         Spanish home  →  <HomePage lang="es" />, with its own metadata
+│   ├── shell.tsx           fonts, shared metadata, <html lang> (used by both root layouts)
+│   ├── (en)/               English root layout + page  →  <HomePage lang="en" />
+│   ├── (es)/es/            Spanish root layout + page  →  <HomePage lang="es" />
+│   ├── global-not-found.tsx  the 404, styled like the site
+│   ├── sitemap.ts, robots.ts
 │   └── globals.css         the Night Transit design system (tokens, motion, layout)
 ├── components/
 │   ├── HomePage.tsx        composes the sections for one language
