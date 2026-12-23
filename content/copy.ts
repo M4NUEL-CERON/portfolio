@@ -5,6 +5,7 @@ import monitorShot from "../public/img/projects/monitor.jpg";
 import parceShot from "../public/img/projects/parce.jpg";
 import cuentasShot from "../public/img/projects/cuentas.jpg";
 import domiciliosShot from "../public/img/projects/domicilios.jpg";
+import asistenteShot from "../public/img/projects/asistente.jpg";
 export type Lang = "en" | "es";
 
 type Stop = { name: string; note: string };
@@ -26,6 +27,8 @@ const PROJECT = {
   cuentas: "https://cuentas-claras-manuel.vercel.app",
   cuentasRepo: "https://github.com/M4NUEL-CERON/cuentas-claras",
   domicilios: "https://github.com/M4NUEL-CERON/domicilios",
+  asistente: "https://asistente-vacantes.vercel.app",
+  asistenteRepo: "https://github.com/M4NUEL-CERON/asistente-vacantes",
 };
 
 const en = {
@@ -59,6 +62,20 @@ const en = {
       ],
       links: [["Repository", PROJECT.domicilios]],
       tags: "Java 25 · Spring Boot 4 · PostgreSQL · Kafka · Redis · NestJS · MongoDB · Angular 22 · Testcontainers · Docker · GitHub Actions",
+    },
+    {
+      name: "Asistente de vacantes",
+      shot: asistenteShot,
+      summary: "Paste or upload your CV and paste a job offer: Gemini scores the match from 0 to 100, checks every requirement against what the CV actually says, and lists the ATS keywords and what to do next. Spanish UI, no sign-up, no database.",
+      stops: [
+        { name: "Browser", note: "Next.js 16 page; the CV text stays in localStorage, a PDF of up to 3 MB goes as base64" },
+        { name: "POST /api/analizar", note: "Zod validates the input first: lengths, and the %PDF signature on uploads" },
+        { name: "Gemini", note: "Structured output: the JSON Schema comes from the same Zod schema; the PDF goes as inline data" },
+        { name: "Fallback", note: "On a 503 or 429 it retries with the next model in the list" },
+        { name: "Zod again", note: "The answer is validated before it reaches the page; Playwright tests the flow with the AI mocked" },
+      ],
+      links: [["Live demo", PROJECT.asistente], ["Repository", PROJECT.asistenteRepo]],
+      tags: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Gemini API · Zod · Vitest · Playwright · Vercel",
     },
     {
       name: "CuteURL",
@@ -200,6 +217,18 @@ const es: typeof en = {
     },
     {
       ...en.lines[1],
+      summary: "Pegas o subes tu CV y pegas una oferta: Gemini califica el encaje de 0 a 100, revisa cada requisito contra lo que el CV dice de verdad y te da las palabras clave para el ATS y qué hacer. Sin registro y sin base de datos.",
+      stops: [
+        { name: "Navegador", note: "Página en Next.js 16; el CV en texto queda en localStorage y un PDF de hasta 3 MB viaja en base64" },
+        { name: "POST /api/analizar", note: "Zod valida la entrada primero: longitudes y la firma %PDF de los archivos" },
+        { name: "Gemini", note: "Salida estructurada: el JSON Schema sale del mismo esquema de Zod; el PDF va como dato en línea" },
+        { name: "Respaldo", note: "Ante un 503 o un 429 reintenta con el siguiente modelo de la lista" },
+        { name: "Zod otra vez", note: "La respuesta se valida antes de llegar a la página; Playwright prueba el flujo con la IA simulada" },
+      ],
+      links: [["Demo en vivo", PROJECT.asistente], ["Repositorio", PROJECT.asistenteRepo]],
+    },
+    {
+      ...en.lines[2],
       summary: "Un acortador de URLs sin registro. Pegas un link largo y obtienes uno de seis caracteres que redirige durante 30 días. Backend y frontend se despliegan por separado.",
       stops: [
         { name: "Navegador", note: "UI en React + TypeScript en GitHub Pages; avisa cuando la API del plan gratuito está despertando" },
@@ -211,7 +240,7 @@ const es: typeof en = {
       links: [["Demo en vivo", PROJECT.cuteDemo], ["Repo backend", PROJECT.cuteBack], ["Repo frontend", PROJECT.cuteFront]],
     },
     {
-      ...en.lines[2],
+      ...en.lines[3],
       summary: "Una API en Spring Boot que se mide a sí misma, con un dashboard en vivo. Presionas Generate traffic, salen 400 peticiones reales desde tu navegador y ves moverse las peticiones por segundo y la latencia p50, p99 y p99.5 de cada endpoint.",
       stops: [
         { name: "Navegador", note: "El dashboard en React + TypeScript lanza 400 GET, 8 a la vez, con algunos 404 a propósito" },
@@ -223,7 +252,7 @@ const es: typeof en = {
       links: [["Demo en vivo", PROJECT.monitorDemo], ["Repositorio", PROJECT.monitor]],
     },
     {
-      ...en.lines[3],
+      ...en.lines[4],
       summary: "Una API pública y gratis de dichos y platos típicos colombianos, con recetas y fotos con crédito, y una página divertida que funciona con su propia API. Un recurso nuevo es solo un archivo JSON en data/.",
       stops: [
         { name: "Navegador", note: "Página estática con el dicho del día y las recetas, todo traído de la misma API pública" },
@@ -235,7 +264,7 @@ const es: typeof en = {
       links: [["Sitio en vivo", PROJECT.parce], ["Repositorio", PROJECT.parceRepo]],
     },
     {
-      ...en.lines[4],
+      ...en.lines[5],
       summary: "Divide gastos compartidos sin registro. Creas un grupo, compartes el link, anotas quién pagó qué y te dice quién le paga a quién, con máximo n − 1 transferencias. Bilingüe, con modo oscuro y un chigüiro de mascota.",
       stops: [
         { name: "Navegador", note: "App en React + TypeScript en Vercel; el link es la llave y los grupos recientes quedan en el navegador" },
